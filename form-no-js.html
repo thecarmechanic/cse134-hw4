@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Contact Form</title>
+        <meta charset="utf-8">
+        <meta name="description" content="All about Carmen, the person behind this site.">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+        <link href="./assets/icons/fried-egg.svg" rel="icon">
+        <link href="./css/main.css" rel="stylesheet">
+        <style>
+            body {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+            }
+            form {
+               display: grid;
+               grid-template-areas:
+               "content content"
+               "clear submit";
+               grid-template-columns: 1fr 1fr;
+               gap: 1rem 0.5rem;
+               min-width: 50%;
+               background-color: var(--default-emph-color);
+               border: 1px black solid;
+               border-radius: 10px;
+               padding: 2%;
+            }
+            form fieldset {
+                grid-area: content;
+                display: flex;
+                flex-direction: column;
+                border: 2px var(--default-border-color) solid;
+                background-color: white;
+            }
+            label {
+                width: fit-content;
+                align-self: flex-start;
+                font-weight: 700;
+                font-family:var(--default-body-font, sans-serif);
+            }
+            button {
+                justify-self: center;
+                align-self: center;
+                border-radius: 10px;;
+            }
+            #clear, #submit{
+                grid-area: clear;
+            }
+            #submit{
+                grid-area: submit;
+            }
+            .info-msg {
+                justify-self: center;
+                align-self: center;
+            }
+            .error-msg {
+                justify-self: center;
+                align-self: center;
+            }
+        </style>
+    </head>
+    <body>
+        <form id="contact" action="https://www.httpbin.org/post" method="post" target="_blank">
+            <fieldset>
+                <legend>&star;Send me a message!&star;</legend>
+                <label for="#name">Name:</label>
+                <input id="name" type="text" required>
+                <label for="#email" required>Email:</label>
+                <input id="email" type="email" required>
+                <label for="#comment">Comment:</label>
+                <textarea id="comment" rows="10" cols="30" placeholder="Your message..." minlength="10"></textarea>
+            </fieldset>
+            <button id="clear" type="reset">Clear</button>
+            <button id="submit" type="submit">Submit</button>
+            <input type="text" name="possible_bot" value="true" hidden>
+        </form>
+        <output class="info-msg" for="name submit" form="contact"></output>
+        <output class="error-msg" for="email submit" form="contact"></output>
+    </body>
+
+</html>

@@ -40,7 +40,7 @@ h3 {
     font-size: 1.5rem;
 }
 
-p, label, legend {
+p, legend {
     font-family: var(--default-body-font, sans-serif);
     font-weight: 400;
     margin: 0.5rem auto;
@@ -68,6 +68,13 @@ article {
 
 img {
     max-width: 100%;
+}
+
+button {
+    padding: 0.5rem;
+    width:fit-content;
+    background-color: var(--default-button-bg-color);
+    color: var(--default-button-font-color);
 }
 
 /* || SHARED STYLES */
