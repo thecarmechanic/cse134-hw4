@@ -108,12 +108,12 @@
                 <fieldset>
                     <legend>&star;Send me a message!&star;</legend>
                     <label for="name">Name</label>
-                    <input id="name" type="text" pattern="[A-Za-z_ ]+" placeholder="Some One" required>
+                    <input id="name" name="name" type="text" pattern="[A-Za-z_ ]+" placeholder="Some One" required>
                     <label for="email">Email</label>
-                    <input id="email" type="email" placeholder="person@email.com" pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[A-Z]{2,}" required>
+                    <input id="email" name="email" type="email" placeholder="person@email.com" pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[A-Z]{2,}" required>
                     <label for="message">Comment</label>
-                    <textarea id="message" rows="10" cols="30" placeholder="Your message..." minlength="10" maxlength="500" required></textarea>
-                    <output id="charcounter" title="Character limit counter" for="message" form="contact">0/500</output>
+                    <textarea id="message" name="message" rows="10" cols="30" placeholder="Your message..." minlength="10" maxlength="500" required></textarea>
+                    <label id="charcounter" title="Character limit counter" for="message" form="contact">0/500</label>
                 </fieldset>
                 <button id="clear" type="reset">Clear</button>
                 <button id="submit" type="submit">Submit</button>

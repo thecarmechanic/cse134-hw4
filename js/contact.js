@@ -6,6 +6,7 @@ let infoMsg = document.getElementById("infomsg");
 let contactForm = document.getElementById("contact");
 let submitBtn = document.getElementById("submit");
 let form_errors = [];
+let error_field = document.getElementById("field-errors");
 
 // override default validation messages on invalid message
 user.addEventListener("invalid", () => {
@@ -80,17 +81,12 @@ comment.addEventListener("input", function () {
     if (maxChar - currChars <= 0) {
         charCounter.style.color = "red";
         charCounter.style.fontWeight = "600";
-        showInfo();
     } else if (maxChar - currChars <= 50) {
         charCounter.style.color = "orange";
         charCounter.style.fontWeight = "600";
-        infoMsg.textContent = "None";
-        infoMsg.style.visibility = "hidden";
     } else {
         charCounter.style.fontColor = "darkgray";
         charCounter.style.fontWeight = "300";
-        infoMsg.textContent = "None";
-        infoMsg.style.visibility = "hidden";
         comment.setCustomValidity("");
     }
 });
@@ -107,11 +103,12 @@ function flashWarning() {
 
 function showInfo() {
     infoMsg.style.visibility = 'visible';
-    infoMsg.textContent = "Character limit reached!";
+    infoMsg.textContent = "Successfully sent!";
 
     setTimeout(function() {
         infoMsg.style.visibility = 'hidden';
-    }, 3000);
+        infoMsg.textContent = "None";
+    }, 5000);
 }
 
 // capturing form field errors
@@ -164,4 +161,10 @@ function validateForm() {
 submit.addEventListener("click", () => {
     validateForm();
 });
+
+contactForm.addEventListener("submit", () => {
+    error_field.value = JSON.stringify(form_errors);
+    showInfo();
+    return;
+})
 
