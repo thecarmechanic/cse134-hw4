@@ -155,3 +155,39 @@ main .author, .subtitle {
 .delay-reder { /* apply this class to images as site gets more complex*/
     content-visibility: auto;
 }
+
+/* || SHARED ANIMATIONS */
+@view-transition {
+    navigation: auto;
+}
+
+/* Create a custom animation */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInFromCenter {
+    0% {
+    opacity: 0;
+    transform: scale(0.25); /* Starts smaller */
+    }
+    100% {
+    opacity: 1;
+    transform: scale(1); /* Ends at full size */
+    }
+}
+/* Apply the custom animation to the old and new page states */
+
+::view-transition-new(root) {
+  animation: 1s ease-in fadeIn;
+}
+
+::view-transition-new(*) {
+    animation: 2s linear fadeInFromCenter;
+}
