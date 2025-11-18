@@ -6,9 +6,10 @@
         <meta charset="utf-8">
         <meta name="description" content="Personal website homepage that links Carmen's work, services, resume, musings, hobbies, and contact info.">
         <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <meta name="color-scheme" content="light dark">
 
         <link href="./assets/icons/fried-egg.svg" rel="icon">
-        <link href="./css/main.css" rel="stylesheet">
+        <link href="./css/index.css" rel="stylesheet">
         <!--load fonts -->
         <!-- <link rel="preconnect" href="https://fonts.googleapis.com"> -->
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,13 +21,20 @@
             page-preview {
                 padding: 1rem;
                 display: block;
-                border-bottom: 0.5px solid var(--default-border-color, black);
+                border-bottom: 0.5px solid;
                 transition: background-color 0.2s 0.2s;
                 box-sizing: border-box;
+                border-color: inherit;
             }
 
             page-preview:hover {
-                background-color: var(--default-emph-color, lightgray);
+                @media (prefers-color-scheme: light) {
+                    background-color: var(--light-emph-color, lightgray);
+                }
+                @media (prefers-color-scheme: dark) {
+                    background-color: var(--dark-emph-color, darkgray);
+                }
+                background-color: light-dark(var(--light-emph-color), var(--dark-emph-color));
             }
 
             .see-more {
@@ -46,8 +54,9 @@
                 }
                 .central-content {
                     min-width: 25rem;
-                    border-right: 0.5px solid black;
+                    border-right: 0.5px solid;
                     grid-area: central;
+
                 }
                 
                 .side-content {
@@ -67,9 +76,16 @@
 
                 page-preview {
                     width: 100vw;
-                    border-top: 0.5px solid var(--default-border-color, black);
-                    background-color: var(--default-topnav-color, white);
+                    border-top: 0.5px solid;
                     margin: 0;
+                    border-color: inherit;
+                    @media (prefers-color-scheme: light) {
+                        background-color: var(--light-topnav-bg-color);
+                    }
+                    @media (prefers-color-scheme: dark) {
+                        background-color: var(--dark-topnav-bg-color);
+                    }
+                    background-color: light-dark(var(--light-topnav-bg-color), var(--dark-topnav-bg-color));
                 }
 
                 .side-content > h2,

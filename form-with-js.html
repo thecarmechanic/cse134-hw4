@@ -7,7 +7,7 @@
         <meta name="viewport" content="width=device-width,initial-scale=1.0">
 
         <link href="./assets/icons/fried-egg.svg" rel="icon">
-        <link href="./css/main.css" rel="stylesheet">
+        <link href="./css/index.css" rel="stylesheet">
         <style>
             body main {
                 display: flex;
@@ -22,8 +22,6 @@
                "clear submit";
                grid-template-columns: 1fr 1fr;
                min-width: 50%;
-               background-color: var(--default-emph-color);
-               border: 1px black solid;
                border-radius: 10px;
                padding: 2%;
             }
@@ -91,12 +89,22 @@
                 border-color: darkgray !important;
             }
             textarea:invalid:required, input:invalid:required {
-                border-color: red;
-                content: "required";
+                @media (prefers-color-scheme: light) {
+                    border-color: var(--light-invalid-field);
+                }
+                @media (prefers-color-scheme: dark) {
+                    border-color: var(--dark-invalid-field);
+                }
+                border-color: light-dark(var(--light-invalid-field), var(--dark-invalid-field));
             }
             textarea:valid, input:valid {
-                border-color: blue;
-                content: "required";
+                @media (prefers-color-scheme: light) {
+                    border-color: var(--light-valid-field);
+                }
+                @media (prefers-color-scheme: dark) {
+                    border-color: var(--dark-valid-field);
+                }
+                border-color: light-dark(var(--light-valid-field), var(--dark-valid-field));
             }
             textarea:focus, input:focus {
                 outline: 1px var(--default-emph-color) solid;
@@ -115,7 +123,7 @@
             <nav class="topnav">
                 <a href="./bio.html">Biography</a>
                 <a href="./projects.html">Projects</a>
-                <a href="./form-with-js.html" style="background-color: var(--default-emph-color);">Contact</a>
+                <a href="./form-with-js.html" style="font-weight: var(--bold-weight);">Contact</a>
             </nav>
         </header>
         <main>

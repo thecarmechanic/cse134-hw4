@@ -6,8 +6,13 @@
         <meta charset="utf-8">
         <meta name="description" content="All about Carmen, the person behind this site.">
         <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <meta name="color-scheme" content="light dark">
         <link href="./assets/icons/fried-egg.svg" rel="icon">
-        <link href="./css/main.css" rel="stylesheet">
+        <link href="./css/index.css" rel="stylesheet">
+        <link href="./css/auto.css" rel="stylesheet">
+        <noscript>
+
+        </noscript>
         <style>
             article {
                 display: flex;
@@ -51,10 +56,18 @@
                 </a>
             </brand-components>
             <nav class="topnav">
-                <a href="./bio.html" style="background-color: var(--default-emph-color);">Biography</a>
+                <a href="./bio.html" style="font-weight: var(--bold-weight);">Biography</a>
                 <a href="./projects.html">Projects</a>
                 <a href="./form-with-js.html">Contact</a>
             </nav>
+            <scheme-toggle title="Color scheme switcher" id="schemepanel" name>
+                <button class="scheme" aria-pressed="false" value="light">
+                    Light
+                </button>
+                <button class="scheme" aria-pressed="false" value="dark">
+                    Dark
+                </button>
+            </scheme-toggle>
         </header>
         <main>
             <picture class="titleImg">
@@ -82,7 +95,7 @@
                     <em>A:</em> This website is the second multi-page site I have designed and built from end to end by myself, and the one I'm most proud of. In the design and development process, I really tried to focus on accessibility and 
                     performance. Another project that I'm really proud of is an LLM benchmarking experiment I ran out of interest. With my co-author, I meticulously designed and conducted a series of "social experiments" on the metaphor generation 
                     capabilities of popular LLM models to assess their "creativity". It was a really fun bridge between my experiences with LLMs, social science research, and creative writing, and I feel that it is especially relevant now, with the 
-                    discourse surrounding the use of Generative AI with creative tasks. You can find more of my projects <a href="./projects.html" style="color:var(--default-link-color);">here</a>.
+                    discourse surrounding the use of Generative AI with creative tasks. You can find more of my projects <a href="./projects.html" style="text-decoration:underline;">here</a>.
                 </p>
                 <p class="question">
                     <em>Q:</em> Where do you see yourself in 5 years?
@@ -107,5 +120,6 @@
                 </a>
             </nav>
         </footer>
+        <script src="js/schemes.js"></script>
     </body>
 </html>
